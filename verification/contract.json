@@ -1,0 +1,8 @@
+{
+  "scope": "WASM 指令栈类型检查器，按操作码校验操作数栈深度与 i32/i64 值类型匹配。",
+  "domain": "3 步指令流（const_i32/const_i64/add_i32/add_i64）共 48 组栈类型校验。",
+  "mutant": [
+    "            if sp < 2 || stack[sp - 1] != 1 || stack[sp - 2] != 1 {",
+    "            if sp < 2 {"
+  ]
+}
