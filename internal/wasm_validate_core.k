@@ -1,4 +1,4 @@
-namespace core;
+namespace wasm_validate_core;
 
 import std;
 

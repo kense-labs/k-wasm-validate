@@ -1,7 +1,7 @@
 namespace wasm_validate;
 
 import std;
-import .internal.core;
+import .internal.wasm_validate_core;
 
 struct TypeReport {
     ok:           bool = false,
@@ -24,7 +24,7 @@ fn validate_types(ops: const i64[:]) -> TypeReport {
     var sp:    i64     = 0;
     for i in 0..ops.len {
         let op = ops[i];
-        if !core::valid_opcode(op) {
+        if !wasm_validate_core::valid_opcode(op) {
             return TypeReport { ok: false, rc: 1, .. };
         }
         if op == 1 {
