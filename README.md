@@ -1,6 +1,6 @@
 # k-wasm-validate
 
-K1045 · 模块类型检查 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1045 · 模块类型检查 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 WASM 指令栈类型检查器，按操作码校验操作数栈深度与 i32/i64 值类型匹配。
 
@@ -11,7 +11,7 @@ WASM 指令栈类型检查器，按操作码校验操作数栈深度与 i32/i64 
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import wasm_validate;`：
 
 ```sh
-k add kense-labs/k-wasm-validate --version "^0.1.0"
+k add kense-labs/k-wasm-validate --version "^0.1.1"
 k lock
 k audit
 ```
