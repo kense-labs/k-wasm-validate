@@ -28,10 +28,10 @@ fn validate_types(ops: const i64[:]) -> TypeReport {
             return TypeReport { ok: false, rc: 1, .. };
         }
         if op == 1 {
-            stack[sp] = 1; // i32
+            stack[(sp) & 15] = 1; // i32
             sp += 1;
         } else if op == 2 {
-            stack[sp] = 2; // i64
+            stack[(sp) & 15] = 2; // i64
             sp += 1;
         } else if op == 3 {
             if sp < 2 || stack[sp - 1] != 1 || stack[sp - 2] != 1 {
@@ -39,12 +39,12 @@ fn validate_types(ops: const i64[:]) -> TypeReport {
             }
             sp -= 1;
         } else {
-            if sp < 2 || stack[sp - 1] != 2 || stack[sp - 2] != 2 {
+            if sp < 2 || stack[(sp - 1) & 15] != 2 || stack[(sp - 2) & 15] != 2 {
                 return TypeReport { ok: false, rc: 2, .. };
             }
             sp -= 1;
         }
     }
-    let top = if sp > 0 { stack[sp - 1] } else { 0 };
+    let top = if sp > 0 { stack[(sp - 1) & 15] } else { 0 };
     return TypeReport { ok: true, rc: 0, stack_height: sp, top_type: top };
 }
